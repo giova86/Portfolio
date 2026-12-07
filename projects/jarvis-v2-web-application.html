@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis V2 - Web Application — Giovanni Bocchi</title>
+    <meta name="description" content="A hands-free voice version of the Jarvis assistant: say &quot;hey Jarvis&quot;, talk, and hear the answer, while an animated HUD shows what it is doing.">
+    <meta name="author" content="Giovanni Bocchi">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jarvis V2 - Web Application — Giovanni Bocchi">
+    <meta property="og:description" content="A hands-free voice version of the Jarvis assistant: say &quot;hey Jarvis&quot;, talk, and hear the answer, while an animated HUD shows what it is doing.">
+    <meta property="og:image" content="../static/JarvisV2.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jarvis V2 - Web Application — Giovanni Bocchi">
+    <meta name="twitter:description" content="A hands-free voice version of the Jarvis assistant: say &quot;hey Jarvis&quot;, talk, and hear the answer, while an animated HUD shows what it is doing.">
+    <meta name="twitter:image" content="../static/JarvisV2.png">
+
+    <!-- Favicon (inline SVG) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0e16'/><text x='50' y='70' font-size='58' font-family='monospace' font-weight='700' text-anchor='middle' fill='%2338bdf8'>G</text></svg>">
+
+    <!-- PWA -->
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#0a0e16">
+    <link rel="apple-touch-icon" href="../static/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="G. Bocchi">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Shared site styles (variables, nav, buttons, footer, animations) -->
+    <link rel="stylesheet" href="../static/css/shared.css">
+    <!-- Styles specific to project detail pages -->
+    <link rel="stylesheet" href="../static/css/project-detail.css">
+</head>
+
+<body>
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="../index.html#home" class="logo">Giovanni Bocchi</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html#about">About me</a></li>
+                <li><a href="../index.html#education">Education</a></li>
+                <li><a href="../index.html#experience">Experiences</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="../index.html#hobbies">Miscellanea</a></li>
+                <li><a href="../index.html#contact">Contacts</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <a href="../index.html#projects" class="project-detail-back fade-in">← Back to projects</a>
+
+    <section class="project-hero fade-in">
+        <img src="../static/JarvisV2.png" alt="Illustration of Jarvis V2, a voice-only personal assistant with a radial audio waveform" class="project-hero-image">
+        <div>
+            <h1>Jarvis V2 - Web Application</h1>
+            <p class="project-tagline">The Jarvis assistant, reborn for the voice: no chat box, just you, a wake word and an animated HUD that reacts to every word.</p>
+            <div class="project-tech">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">Whisper</span>
+                <span class="tech-tag">Kokoro</span>
+                <span class="tech-tag">openWakeWord</span>
+                <span class="tech-tag">LLM</span>
+                <span class="tech-tag">PWA</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <div class="project-stats">
+            <div class="project-stat"><strong>Voice-only</strong><span>No chat, no text field</span></div>
+            <div class="project-stat"><strong>100%</strong><span>Speech recognition and synthesis on the Mac</span></div>
+            <div class="project-stat"><strong>4</strong><span>Live HUD states: idle, listening, thinking, speaking</span></div>
+            <div class="project-stat"><strong>8</strong><span>Engine kinds, switched without restarts</span></div>
+            <div class="project-stat"><strong>Hands-free</strong><span>Wake word and follow-up window</span></div>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>Overview</h2>
+        <p class="project-lead">Jarvis V2 takes the personal assistant of the first version and removes everything that is not a conversation out loud. There is no chat and no text field: the screen shows only the animated HUD, which reacts to what the assistant is doing — waiting, listening to you, thinking, speaking.</p>
+        <p>You wake it with a phrase, ask your question in natural Italian and hear the answer sentence by sentence while it is still being written, in a short, plain-spoken style made for the ear. After each reply a brief window stays open to continue without waking it again; a polite &quot;thank you&quot; closes the exchange and &quot;new conversation&quot; starts from scratch.</p>
+        <div class="project-callout">
+            <h3>Design goal</h3>
+            <p>An assistant you talk to rather than type to: the interface stays out of the way, the voice does the work, and the HUD tells you at a glance whether Jarvis heard you.</p>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>An interface that listens</h2>
+        <div class="project-split">
+            <figure class="project-figure">
+                <img src="../static/gallery/jarvis-v2-web-application/2.png" alt="The HUD turning red while the assistant is thinking about a question">
+            </figure>
+            <div>
+                <p>The central sphere is both mascot and status light. It rests in a calm golden glow while waiting, brightens as you speak, turns red while a model or an agent is working on the answer and flows green when Jarvis talks back.</p>
+                <p>The same animation can be shown as a full cockpit with compass and clock, a bare sphere, or a luminous neural brain — chosen in the settings and remembered on each device. Tapping the animation is enough to start listening without the wake word.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>Any engine behind the voice</h2>
+        <div class="project-split">
+            <div>
+                <p>The voice is only the front door. Behind it sits the whole Jarvis engine cockpit: plain language models from the cloud or from the local machine, and agentic harnesses with their own tools. Engines are added, tested and made default from a single settings panel, with no restart.</p>
+                <p>Spoken turns carry a hint that asks the engine for brief answers, without lists or formatting, so what is written is already what is worth saying aloud.</p>
+            </div>
+            <figure class="project-figure">
+                <img src="../static/gallery/jarvis-v2-web-application/5.png" alt="The settings panel listing the inference engine profile with its connection fields and a test connection button">
+            </figure>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>What it does</h2>
+        <div class="project-feature-groups">
+            <div class="project-feature-group">
+                <h3>Listening</h3>
+                <ul class="project-features">
+                    <li>Always-on wake word detection, with a threshold you can tune</li>
+                    <li>Voice activity detection that knows when you have finished speaking</li>
+                    <li>Local Whisper transcription tuned for Italian</li>
+                </ul>
+            </div>
+            <div class="project-feature-group">
+                <h3>Speaking</h3>
+                <ul class="project-features">
+                    <li>Answers are spoken sentence by sentence while the model is still writing</li>
+                    <li>Natural local voice synthesis, with a choice of voices and speed</li>
+                    <li>Concise replies without Markdown, written for the ear</li>
+                </ul>
+            </div>
+            <div class="project-feature-group">
+                <h3>Conversation flow</h3>
+                <ul class="project-features">
+                    <li>A follow-up window after every reply, with no need to repeat the wake word</li>
+                    <li>Spoken commands to close the exchange, start fresh or switch to a free dialogue mode</li>
+                    <li>Tolerant recognition of commands, whatever way the transcription spells them</li>
+                </ul>
+            </div>
+            <div class="project-feature-group">
+                <h3>HUD</h3>
+                <ul class="project-features">
+                    <li>Live states for idle, listening, thinking, speaking and errors</li>
+                    <li>Three selectable layouts, from a full cockpit to a single glowing brain</li>
+                    <li>Installable as a PWA, with fonts and assets served locally</li>
+                </ul>
+            </div>
+            <div class="project-feature-group">
+                <h3>Engines and memory</h3>
+                <ul class="project-features">
+                    <li>Hot-swappable engine profiles, including coding-agent harnesses</li>
+                    <li>Long-term memory, web search and local embeddings from the first version</li>
+                    <li>API keys never leave the server</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>How it is built</h2>
+        <p>The voice loop is a separate process that talks to the Jarvis server over plain HTTP, exactly like any other client. A microphone stream feeds a wake word detector and a speech detector; the recorded phrase is transcribed locally and sent to the server, whose streamed reply is cut into sentences and synthesised one after another, so the first words are heard long before the answer is complete.</p>
+        <p>The loop reports its state back to the server, which broadcasts it to the open page as a live event: that is how the HUD stays in step with the voice. Everything speech-related runs on the Mac with open models, while the reasoning engine behind it is whichever one is selected at that moment.</p>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>Tech stack</h2>
+        <div class="project-stack-grid">
+            <div class="project-stack-item">
+                <h3>FastAPI</h3>
+                <p>Streaming API server and static interface, listening only on the local loopback.</p>
+            </div>
+            <div class="project-stack-item">
+                <h3>openWakeWord &amp; Silero VAD</h3>
+                <p>Wake phrase detection and end-of-speech detection on the live microphone stream.</p>
+            </div>
+            <div class="project-stack-item">
+                <h3>Whisper</h3>
+                <p>Local speech-to-text with faster-whisper, tuned for Italian.</p>
+            </div>
+            <div class="project-stack-item">
+                <h3>Kokoro</h3>
+                <p>Local text-to-speech that voices the answer one sentence at a time.</p>
+            </div>
+            <div class="project-stack-item">
+                <h3>Server-sent events</h3>
+                <p>Live state pushed from the voice loop to the animated HUD.</p>
+            </div>
+            <div class="project-stack-item">
+                <h3>Vanilla JS &amp; Canvas</h3>
+                <p>A dependency-free PWA with the HUD drawn on canvas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>Gallery</h2>
+        <div class="project-gallery" data-gallery="jarvis-v2-web-application"></div>
+    </section>
+
+    <footer>
+        <p>© 2025 Giovanni Bocchi, PhD Portfolio.</p>
+    </footer>
+
+    <script src="../static/js/shared.js"></script>
+    <script src="../static/gallery/jarvis-v2-web-application/images.js"></script>
+    <script src="../static/js/project-gallery.js"></script>
+</body>
+
+</html>
