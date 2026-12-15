@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Phil Good - Web Application — Giovanni Bocchi</title>
+    <meta name="description" content="A local-first personal medical archive: upload lab results, reports and scans, get a plain-language commentary from an AI that runs on your own machine, and follow your values over time.">
+    <meta name="author" content="Giovanni Bocchi">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dr. Phil Good - Web Application — Giovanni Bocchi">
+    <meta property="og:description" content="A local-first personal medical archive: upload lab results, reports and scans, get a plain-language commentary from an AI that runs on your own machine, and follow your values over time.">
+    <meta property="og:image" content="../static/DrPhilGood.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dr. Phil Good - Web Application — Giovanni Bocchi">
+    <meta name="twitter:description" content="A local-first personal medical archive: upload lab results, reports and scans, get a plain-language commentary from an AI that runs on your own machine, and follow your values over time.">
+    <meta name="twitter:image" content="../static/DrPhilGood.png">
+
+    <!-- Favicon (inline SVG) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0e16'/><text x='50' y='70' font-size='58' font-family='monospace' font-weight='700' text-anchor='middle' fill='%2338bdf8'>G</text></svg>">
+
+    <!-- PWA -->
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#0a0e16">
+    <link rel="apple-touch-icon" href="../static/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="G. Bocchi">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Shared site styles (variables, nav, buttons, footer, animations) -->
+    <link rel="stylesheet" href="../static/css/shared.css">
+    <!-- Styles specific to project detail pages -->
+    <link rel="stylesheet" href="../static/css/project-detail.css">
+</head>
+
+<body>
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="../index.html#home" class="logo">Giovanni Bocchi</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html#about">About me</a></li>
+                <li><a href="../index.html#education">Education</a></li>
+                <li><a href="../index.html#experience">Experiences</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="../index.html#hobbies">Miscellanea</a></li>
+                <li><a href="../index.html#contact">Contacts</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <a href="../index.html#projects" class="project-detail-back fade-in">← Back to projects</a>
+
+    <section class="project-hero fade-in">
+        <img src="../static/DrPhilGood.png" alt="Immagine Dr. Phil Good - Web Application" class="project-hero-image">
+        <div>
+            <h1>Dr. Phil Good - Web Application</h1>
+            <p class="project-tagline">Your medical records, explained by an AI that never has to leave your machine.</p>
+            <div class="project-tech">
+                <span class="tech-tag">Next.js</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">SQLite</span>
+                <span class="tech-tag">LLM</span>
+                <span class="tech-tag">Docker</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <div class="project-stats">
+            <div class="project-stat"><strong>Local</strong><span>data and model stay on your Mac</span></div>
+            <div class="project-stat"><strong>9</strong><span>specialty sections</span></div>
+            <div class="project-stat"><strong>4</strong><span>model providers, local or cloud</span></div>
+            <div class="project-stat"><strong>Multi-user</strong><span>private accounts with isolated data</span></div>
+            <div class="project-stat"><strong>Verified</strong><span>quotes checked against the document</span></div>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>Overview</h2>
+        <p class="project-lead">Dr. Phil Good is a personal medical archive with an assistant on top: you upload a report, a lab result or a scan, and it writes a clear commentary you can then discuss in a chat.</p>
+        <p>Documents are organised by specialty, from general medicine to radiology and dermatology. Once an analysis is saved it stays in the archive, searchable and ready to reopen, and the values from your blood tests are collected into trend charts so you can see how they change from one check-up to the next. The assistant explains and comments; it never replaces the doctor, and every page says so.</p>
+        <div class="project-callout">
+            <h3>Design goal</h3>
+            <p>Keep sensitive health data under your control: by default both the files and the language model run on your own computer, and anything that would leave it is clearly flagged first.</p>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>An analysis you can check</h2>
+        <div class="project-split">
+            <figure class="project-figure">
+                <img src="../static/gallery/dr-phil-good-web-application/0.png" alt="A saved analysis split into chapters, with a verified quote and the chat on the right">
+            </figure>
+            <div>
+                <p>Each analysis is organised in numbered chapters: summary, what the documents contain, a detailed review, the overall picture, practical advice and questions to ask the doctor.</p>
+                <p>Every finding is rated in range, to monitor or out of range, and quotes the line it comes from. The app then checks that the quote really exists in the uploaded text and marks it as verified, so a made-up citation cannot pass unnoticed. The chat on the side keeps the full context of the documents for follow-up questions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>What it does</h2>
+        <div class="project-feature-groups">
+            <div class="project-feature-group"><h3>Documents</h3><ul class="project-features"><li>PDF, JPG, PNG, HEIC, WebP and plain text uploads</li><li>Scans and photos are read by vision-capable models</li><li>Nine specialty sections, each with its own assistant instructions</li><li>Thumbnails and full-text search across every file</li></ul></div>
+            <div class="project-feature-group"><h3>Assistant</h3><ul class="project-features"><li>Streamed commentary in plain language</li><li>Follow-up chat with the documents as context</li><li>Free-text notes added to the analysis</li><li>Clear errors when the model is unreachable or too slow</li></ul></div>
+            <div class="project-feature-group"><h3>Lab values over time</h3><ul class="project-features"><li>Values extracted from the report and reviewed by you</li><li>Only confirmed values enter the history</li><li>Trend chart per test with the reference range highlighted</li><li>Jump from any point back to its source analysis</li></ul></div>
+            <div class="project-feature-group"><h3>Privacy and accounts</h3><ul class="project-features"><li>Local model by default, cloud providers on request</li><li>Cloud connections ask for confirmation before the first document is sent</li><li>Administrator-created accounts, no open sign-up</li><li>Every user sees only their own cases and connections</li></ul></div>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>How it is built</h2>
+        <p>A Next.js application with a SQLite database and a folder of uploaded files, all stored locally. Pages and API routes sit on a thin service layer, and every route that touches a case first checks that it belongs to the signed-in user, returning "not found" otherwise, so one account cannot even tell that another's data exists.</p>
+        <p>Uploaded PDFs and images are turned into text and page images, then handed to a language model through a provider-agnostic layer that works with a local OpenAI-compatible server such as LM Studio, or with OpenAI, Anthropic and Google. Answers are streamed back to the page as they are written. The whole app is packaged as a Docker image, so it can also run on a home server.</p>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>Tech stack</h2>
+        <div class="project-stack-grid">
+            <div class="project-stack-item"><h3>Next.js + React</h3><p>App Router pages and API routes, with streaming responses for the live commentary.</p></div><div class="project-stack-item"><h3>TypeScript</h3><p>Typed end to end, from the database schema to the interface components.</p></div><div class="project-stack-item"><h3>SQLite + Drizzle</h3><p>A single local database file for cases, messages, lab values and accounts.</p></div><div class="project-stack-item"><h3>Vercel AI SDK</h3><p>One interface for local and cloud models, including image input.</p></div><div class="project-stack-item"><h3>MuPDF + Sharp</h3><p>Text and page extraction from PDFs, and image conversion, including HEIC photos.</p></div><div class="project-stack-item"><h3>Recharts</h3><p>The trend charts for lab values, with reference ranges.</p></div><div class="project-stack-item"><h3>Docker</h3><p>A reproducible image for running the app on a home server.</p></div>
+        </div>
+    </section>
+
+    <section class="project-section fade-in">
+        <h2>Gallery</h2>
+        <div class="project-gallery" data-gallery="dr-phil-good-web-application"></div>
+    </section>
+
+    <footer>
+        <p>© 2025 Giovanni Bocchi, PhD Portfolio.</p>
+    </footer>
+
+    <script src="../static/js/shared.js"></script>
+    <script src="../static/gallery/dr-phil-good-web-application/images.js"></script>
+    <script src="../static/js/project-gallery.js"></script>
+</body>
+
+</html>
