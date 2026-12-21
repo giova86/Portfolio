@@ -16,7 +16,8 @@ python -m http.server 8000
 npx serve .
 ```
 
-Open `http://localhost:8000` in a browser. There is no build step.
+Open `http://localhost:8000` in a browser. There is no build step. There are no tests or linters.
+`.claude/launch.json` defines a `portfolio` preview server on port 8123.
 
 ## Architecture
 
@@ -60,6 +61,16 @@ pages.
 - **Scroll animations**: `IntersectionObserver` adds `.visible` to `.fade-in` elements when they enter the viewport; CSS handles the opacity/transform transition.
 - **Timeline**: Education and experience use `.timeline-left` / `.timeline-right` alternating layout with a vertical `::after` line. On mobile (`<768px`) the line and dots are hidden and all items go full-width.
 - **Project filter**: Built dynamically on `DOMContentLoaded` — scans all `.tech-tag` elements in `.projects-grid`, collects unique values, renders `<button class="filter-btn">` into `#project-filters`, then toggles `card.style.display` on click. Adding a project card with new tech tags automatically adds a new filter button.
+
+### PWA layer
+
+`manifest.webmanifest`, `service-worker.js` (registered from the bottom of
+`index.html`) and `static/icons/` make the site installable/offline-capable.
+The worker precaches only the shell listed in `SHELL_ASSETS` and serves
+everything else stale-while-revalidate from `runtime-<VERSION>`. When a
+change must reach returning visitors (renamed/added shell asset, breaking
+JS/CSS change), bump `VERSION` in `service-worker.js` — `activate` deletes
+caches whose name doesn't match the current version.
 
 ### Adding a project
 
@@ -116,7 +127,7 @@ Add a `.timeline-item` with alternating `.timeline-left` / `.timeline-right` cla
 ## Assets
 
 - `static/` — PNG screenshots for project cards, profile photo (`gbocchi3.png`), and the CV PDF (`CV_Giovanni_Bocchi_EN.pdf`).
-- `static/gallery/<slug>/` — per-project detail-page gallery screenshots plus a generated `images.js` manifest, see "Adding a project detail gallery" below.
+- `static/gallery/<slug>/` — per-project detail-page gallery screenshots plus a generated `images.js` manifest, see "Adding a project detail gallery" above.
 - `static/js/project-gallery.js` — reads `window.__galleryImages[<slug>]` and renders the thumbnails; linked only from `projects/*.html`.
 - `scripts/generate_gallery_manifests.py` — regenerates every gallery's `images.js` from the files present on disk.
 - `static/css/` — `shared.css` (every page) and `project-detail.css` (`projects/*.html` only).
